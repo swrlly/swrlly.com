@@ -56,6 +56,30 @@
                     <li><a href="#14.7">14.7: Maximum and Minimum Values</a></li>
                 </ol>
             </li>
+            <li style="margin-top:0.25rem;" >
+                <a href="#chapter-15">Chapter 15</a>
+                <ol class="toc_ol">
+                    <li><a href="#15.1">15.1: Double Integrals over Rectangles</a></li>
+                    <li><a href="#15.2">15.2: Double Integrals over General Regions</a></li>
+                    <li><a href="#15.3">15.3: Double Integrals in Polar Coordinates</a></li>
+                    <li><a href="#15.5">15.5: Surface Area</a></li>
+                    <li><a href="#15.6">15.6: Triple Integrals</a></li>
+                    <li><a href="#15.7">15.7: Triple Integrals in Cylindrical Coordinates</a></li>
+                    <li><a href="#15.8">15.8: Triple Integrals in Spherical Coordinates</a></li>
+                    <li><a href="#15.9">15.9: Change of Variables in Multiple Integrals</a></li>
+                </ol>
+            </li>
+            <li style="margin-top:0.25rem;" >
+                <a href="#chapter-16">Chapter 16</a>
+                <ol class="toc_ol">
+                    <li><a href="#16.1">16.1: Vector Fields</a></li>
+                    <li><a href="#16.2">16.2: Line Integrals</a></li>
+                    <li><a href="#16.3">16.3: The Fundamental Theorem for Line Integrals</a></li>
+                    <li><a href="#16.4">16.4: Green's Theorem</a></li>
+                    <li><a href="#16.5">16.5: Curl and Divergence</a></li>
+                    <li><a href="#16.6">16.6 + 16.7: Building Towards Stokes' Theorem</a></li>
+                </ol>
+            </li>
         </ul>
     </div>
 
@@ -962,7 +986,7 @@
     </div>
 
     <div class="math-def"> saddle point
-        <p class="block-txt">A <b>saddle point</b> is a critical point where the concavity chanes depending on the direction.</p>
+        <p class="block-txt">A <b>saddle point</b> is a critical point where the concavity changes depending on the direction.</p>
     </div>
 
     <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Second Derivatives Test</b><br>
@@ -976,7 +1000,7 @@
         <p class="block-txt"><b>Think</b> $f_{xx}$ and $f_{yy}$ only measure concavity in the $\iv$ and $\jv$ directions. The mixed partial $f_{xy}$ accounts for every other direction $\vec{u}$.</p>
     </div>
 
-    <!--<div class="math-def"> bounded set
+    <div class="math-def"> bounded set
         <p class="block-txt">A set $S \subseteq \mathbb{R}^2$ is <b>bounded</b> if it is contained in some ball centered at the origin.</p>
     </div>
 
@@ -1001,7 +1025,523 @@
             <li class="lec-list-space">Find the extreme values of $f$ on the boundary $\partial D$. If $\partial D$ is made of pieces, include the endpoints of each piece.</li>
             <li class="lec-list-space">The largest value from steps 1 and 2 is the global maximum, and the smallest is the global minimum.</li>
         </ol>
+    </div>
+
+    <h2 id="chapter-15">Chapter 15: Multiple Integrals</h2><hr>
+
+    <h4 id="15.1">15.1: Double Integrals over Rectangles</h4><hr>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Integration as a Paint Roller</b><br>
+        <p class="block-txt">In Calculus 1, think of $\displaystyle\int_a^b f(x)\,dx$ as sweeping a vertical segment of height $f(x)$ from $x = a$ to $x = b$. At each instant, an area of $f(x)\,dx$ is added.</p>
+        <p class="block-txt"><b>Think</b> Integration is like using a <b>paint roller</b> of height $f(x)$ and width $dx$.</p>
+    </div>
+
+    <div class="math-def"> double integral over a rectangle
+        <p class="block-txt">Let $R = [a, b]\times[c, d] = \{(x, y) : a \leq x \leq b,\ c \leq y \leq d\}$. Divide $[a, b]$ into $m$ subintervals of width $\Delta x = \dfrac{b - a}{m}$ and $[c, d]$ into $n$ subintervals of width $\Delta y = \dfrac{d - c}{n}$. This creates subrectangles $R_{ij}$ of area $\Delta A = \Delta x\,\Delta y$. Pick a sample point $(x_{ij}^*, y_{ij}^*)$ in each $R_{ij}$.</p>
+        <p class="block-txt">The <b>double integral</b> of $f(x, y)$ over the rectangle $R$ is \[\iint_R f(x, y)\,dA = \lim_{m, n\to\infty}\sum_{i=1}^m\sum_{j=1}^n f(x_{ij}^*, y_{ij}^*)\,\Delta A\]</p>
+        <p class="block-txt"><b>Think</b> Each term $f(x_{ij}^*, y_{ij}^*)\,\Delta A$ is the volume of a thin rectangular prism: (base) $\cdot$ (height). $dA$ is an <b>infinitesimal</b> piece of area.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Double Integrals as Volume</b><br>
+        <p class="block-txt">If $f(x, y) \geq 0$, then the volume $V$ of the solid that lies above the rectangle $R$ and below the surface $z = f(x, y)$ is \[V = \iint_R f(x, y)\,dA\]</p>
+        <p class="block-txt">In general, $\displaystyle\iint_R f(x, y)\,dA$ is the <b>net signed volume</b>: volume above the $xy$-plane counts as positive, and volume below counts as negative.</p>
+        <p class="block-txt">As $m, n \to \infty$, the approximation of the volume gets more accurate.</p>
+    </div>
+
+    <!--<div class="math-def"> midpoint rule
+        <p class="block-txt">Approximate the double integral by using the <b>center</b> $(\bar{x}_i, \bar{y}_j)$ of each $R_{ij}$ as the sample point: \[\iint_R f(x, y)\,dA \approx \sum_{i=1}^m\sum_{j=1}^n f(\bar{x}_i, \bar{y}_j)\,\Delta A\]</p>
+        <p class="block-txt"><b>Think</b> Approximate volume $= \sum$ (base $\cdot$ height), where base $= \Delta x\,\Delta y$ and height $= f(\text{midpoint})$.</p>
     </div>-->
+
+    <div class="math-def"> partial integration
+        <p class="block-txt">Exactly like partial differentiation: <b>hold</b> a variable constant when integrating.</p>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">$A(x) = \displaystyle\int_c^d f(x, y)\,dy$ means hold $x$ fixed and integrate with respect to $y$. The result is a function of $x$.</li>
+            <li class="lec-list-space">$A(y) = \displaystyle\int_a^b f(x, y)\,dx$ means hold $y$ fixed and integrate with respect to $x$. The result is a function of $y$.</li>
+        </ol>
+    </div>
+
+    <div class="math-def"> iterated integral
+        <p class="block-txt">The notation \[\int_c^d\int_a^b f(x, y)\,dx\,dy = \int_c^d\left[\int_a^b f(x, y)\,dx\right]dy\] means first integrate with respect to $x$ from $x = a$ to $x = b$, holding $y$ fixed, then integrate the resulting function of $y$ from $y = c$ to $y = d$.</p>
+        <p class="block-txt"><b>Think</b> Work from the inside out: the innermost differential is integrated first.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Fubini's Theorem</b><br>
+        <p class="block-txt">If $f$ is continuous on the rectangle $R = \{(x, y) : a \leq x \leq b,\ c \leq y \leq d\}$, then \[\iint_R f(x, y)\,dA = \int_a^b\int_c^d f(x, y)\,dy\,dx = \int_c^d\int_a^b f(x, y)\,dx\,dy\]</p>
+        <p class="block-txt"><b>Think</b> On a rectangle, you can swap the order of integration and get the same number: the net signed volume.</p>
+        <p class="block-txt"><b>Careful</b> This only works as written when all bounds are <b>constants</b> (a rectangle).</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Key Idea (Geometry of Iterated Integrals)</b><br>
+        <p class="block-txt">An iterated integral is two sweeping motions.</p>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">The inner integral is one sweeping motion creating a <b>cross-section</b> of the solid. For example, $A(x) = \displaystyle\int_c^d f(x, y)\,dy$ is the area of the cross-section at $x$.</li>
+            <li class="lec-list-space">The outer integral sweeps this cross-section along its limits of integration: $V = \displaystyle\int_a^b A(x)\,dx$.</li>
+        </ol>
+        <p class="block-txt">A <b>cross-section</b> is the intersection of a geometric figure and a plane. Swapping the order means first finding cross-sections $A(y)$, then sweeping them from $y = c$ to $y = d$.</p>
+        <p class="block-txt"><b>Technique</b> If the inner integral is hard in one order (e.g. $\iint_R x\sin(xy)\,dA$), try the other order.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Product Functions over Rectangles</b><br>
+        <p class="block-txt">If $f(x, y)$ factors as $g(x)h(y)$ over the rectangle $R = [a, b]\times[c, d]$, then the double integral splits: \[\iint_R g(x)h(y)\,dA = \left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right)\]</p>
+    </div>
+
+    <h4 id="15.2">15.2: Double Integrals over General Regions</h4><hr>
+
+    <div class="math-def"> Type I (vertically simple) region
+        <p class="block-txt">If $D = \{(x, y) : a \leq x \leq b,\ g_1(x) \leq y \leq g_2(x)\}$ where $g_1, g_2$ are continuous on $[a, b]$, then $D$ is a <b>Type I</b> or <b>vertically simple</b> region. Its area is \[\text{Area}(D) = \int_a^b\int_{g_1(x)}^{g_2(x)} dy\,dx\]</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li>The representative <b>vertical</b> rectangle extends from $y = g_1(x)$ to $y = g_2(x)$,</li>
+            <li>then slides from $x = a$ to $x = b$.</li>
+            <li>Order of integration: $dy\,dx$.</li>
+        </ul>
+    </div>
+
+    <div class="math-def"> Type II (horizontally simple) region
+        <p class="block-txt">If $D = \{(x, y) : c \leq y \leq d,\ h_1(y) \leq x \leq h_2(y)\}$ where $h_1, h_2$ are continuous on $[c, d]$, then $D$ is a <b>Type II</b> or <b>horizontally simple</b> region. Its area is \[\text{Area}(D) = \int_c^d\int_{h_1(y)}^{h_2(y)} dx\,dy\]</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li>The representative <b>horizontal</b> rectangle extends from $x = h_1(y)$ to $x = h_2(y)$,</li>
+            <li>then slides from $y = c$ to $y = d$.</li>
+            <li>Order of integration: $dx\,dy$.</li>
+        </ul>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Area and Volume over General Regions</b><br>
+        <p class="block-txt">Integrating the number $1$ over a general region $D$ gives the <b>area</b> of $D$ (volume $=$ area of base $\cdot$ height $1$): \[\text{Area}(D) = \iint_D 1\,dA\]</p>
+        <p class="block-txt">Replacing $1$ with $f(x, y)$ (a variable height), $\displaystyle\iint_D f(x, y)\,dA$ is the <b>net signed volume</b> over $D$. For example, over a Type I region, \[\iint_D f(x, y)\,dA = \int_a^b\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx\]</p>
+        <p class="block-txt">The volume of the solid between a roof $z = g(x, y)$ and a floor $z = f(x, y)$ over $D$ is \[V = \iint_D \big(\text{roof} - \text{floor}\big)\,dA\]</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Setting Up the Bounds)</b><br>
+        <p class="block-txt"><b>Advice</b> Always sketch the region of interest. If you cannot sketch it, you cannot solve the problem.</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li class="lec-list-space"><b>Inner bounds</b> are the ends of the representative rectangle (top/bottom or left/right). They can be functions, since the height of the rectangle changes.</li>
+            <li class="lec-list-space"><b>Outer bounds</b> are where the rectangle slides. They must be <b>constants</b>.</li>
+            <li class="lec-list-space">If an end of the rectangle switches curves partway, split $D$ into pieces. Choose the rectangle direction that needs the fewest pieces.</li>
+        </ul>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Changing the Order of Integration</b><br>
+        <p class="block-txt">Sketch the region from the given bounds, then describe the <b>same</b> region with the other kind of rectangle.</p>
+        <p class="block-txt">Sometimes changing the order lets you evaluate an impossible integral. For example, \[\int_0^1\int_x^1 \sin(y^2)\,dy\,dx = \int_0^1\int_0^y \sin(y^2)\,dx\,dy = \int_0^1 y\sin(y^2)\,dy\] and now $u$-substitution works.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Finding the Region of Integration from the Solid)</b><br>
+        <p class="block-txt">If we aren't given the region directly, project the solid into the $xy$-plane to determine $D$.</p>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">Collect the <b>wall</b> constraints (inequalities in $x$ and $y$ only). A wall is a vertical surface such as $x = y$, $x = k$, or $y = k$.</li>
+            <li class="lec-list-space">Set <b>roof $=$ floor</b> and find what this equation describes in the $xy$-plane. Test a point to see where floor $\leq$ roof.</li>
+            <li class="lec-list-space">$D$ is the region satisfying both conditions. Sketch it in the $xy$-plane and integrate.</li>
+        </ol>
+        <p class="block-txt">There are three possible cases for the boundary $\partial D$:</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li><b>Case 1</b> $\partial D$ consists of both roof $=$ floor and walls.</li>
+            <li><b>Case 2</b> $\partial D$ is only walls.</li>
+            <li><b>Case 3</b> $\partial D$ is only roof $=$ floor.</li>
+        </ul>
+    </div>
+
+    <h4 id="15.3">15.3: Double Integrals in Polar Coordinates</h4><hr>
+
+    <div class="math-def"> polar coordinates
+        <p class="block-txt">Converting polar to rectangular coordinates, $(r, \theta) \to (x, y)$: \[x = r\cos\theta \qquad y = r\sin\theta\]</p>
+        <p class="block-txt">Converting rectangular to polar coordinates, $(x, y) \to (r, \theta)$: \[r^2 = x^2 + y^2 \qquad r = \sqrt{x^2 + y^2} \qquad \theta = \tan^{-1}\left(\dfrac{y}{x}\right)\]</p>
+        <p class="block-txt"><b>Careful</b> $\theta = \tan^{-1}(y/x)$ is only correct in quadrants I and IV. In quadrants II and III, correct the angle (usually add $\pi$).</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Polar Graphs</b><br>
+        <p class="block-txt">Graphs of $r = f(\theta)$, such as $r = 2$, are created by sweeping out $f(\theta)$ for all $\theta$. In other words, for a given direction $\theta$, walk a distance of $f(\theta)$. If $f(\theta) < 0$, walk backwards.</p>
+    </div>
+
+    <div class="math-def"> area element in polar coordinates
+        <p class="block-txt">In rectangular coordinates, $\Delta A = \Delta x\,\Delta y$, so $dA = dx\,dy$. A small polar rectangle has one side of length $\Delta r$ and an arc of length $r\,\Delta\theta$ (since $s = r\theta$), so \[\Delta A \approx r\,\Delta\theta\,\Delta r \qquad \text{and} \qquad dA = r\,dr\,d\theta\]</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Theorem (Change to Polar Coordinates)</b><br>
+        <p class="block-txt">If $f(x, y)$ is continuous on a polar region of the form \[D = \{(r, \theta) : \alpha \leq \theta \leq \beta,\ 0 \leq h_1(\theta) \leq r \leq h_2(\theta)\}\] then \[\iint_D f(x, y)\,dA = \int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta\] provided $0 \leq \beta - \alpha \leq 2\pi$.</p>
+        <p class="block-txt"><b>Think</b> $dr$ extends a line segment $h_1(\theta) \leq r \leq h_2(\theta)$, and $d\theta$ sweeps out that segment between $\alpha \leq \theta \leq \beta$: \[\int_{\text{smallest angle}}^{\text{biggest angle}}\int_{\text{bottom}}^{\text{top}} (\text{function})\ r\,dr\,d\theta\]</p>
+        <p class="block-txt"><b>Careful</b> Don't forget the extra factor of $r$!</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Polar Rectangles</b><br>
+        <p class="block-txt">A <b>polar rectangle</b> $\alpha \leq \theta \leq \beta$, $a \leq r \leq b$ has constant bounds. If the integrand factors as $g(\theta)h(r)$, the integral splits into a product: \[\int_\alpha^\beta\int_a^b g(\theta)\,h(r)\,r\,dr\,d\theta = \left(\int_\alpha^\beta g(\theta)\,d\theta\right)\left(\int_a^b h(r)\,r\,dr\right)\]</p>
+        <p class="block-txt"><b>Careful</b> You must have constant bounds to do this.</p>
+    </div>
+
+    <!--<div class="math-fact-notxt"> <b style="color:var(--factcolor)">Converting Between Polar and Rectangular Coordinates</b><br>
+        <p class="block-txt">Sketch the region, then describe it both ways and decide which integral is easier to evaluate. Regions built from circles centered at the origin and rays from the origin are usually easier in polar.</p>
+        <p class="block-txt">Lines become $r$-bounds by substitution: for example, $y = 2$ becomes $r\sin\theta = 2$, so $r = 2\csc\theta$, and $x = 3$ becomes $r = 3\sec\theta$.</p>
+    </div>-->
+
+    <h4 id="15.5">15.5: Surface Area</h4><hr>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Tangent Parallelograms</b><br>
+        <p class="block-txt">Over a small $\Delta x \times \Delta y$ rectangle, the tangent plane to $z = f(x, y)$ contains the tangent vectors \[\vec{x} = \vc{\Delta x,\ 0,\ f_x\,\Delta x} \qquad \vec{y} = \vc{0,\ \Delta y,\ f_y\,\Delta y}\] Then $\vec{x}\times\vec{y} = \vc{-f_x,\ -f_y,\ 1}\Delta x\,\Delta y$, so the area of the parallelogram defined by $\vec{x}$ and $\vec{y}$ is \[|\vec{x}\times\vec{y}| = \sqrt{f_x^2 + f_y^2 + 1}\ \Delta A\]</p>
+        <p class="block-txt">Add up these tangent parallelogram areas over an $m \times n$ grid in $D$ and let $m, n \to \infty$.</p>
+    </div>
+
+    <div class="math-def"> surface area
+        <p class="block-txt">The area of the surface $S$ with equation $z = f(x, y)$ for $(x, y) \in D$, where $f_x$ and $f_y$ are continuous, is \[A(S) = \iint_D \sqrt{f_x^2 + f_y^2 + 1}\ dA\]</p>
+    </div>
+
+    <h4 id="15.6">15.6: Triple Integrals</h4><hr>
+
+    <div class="math-def"> triple integral
+        <p class="block-txt">A triple integral is a double integral with <b>one more swept dimension</b>. Suppose the solid $E$ has bottom surface $z = f(x, y)$ and top surface $z = g(x, y)$: \[E = \{(x, y, z) : (x, y) \in D,\ f(x, y) \leq z \leq g(x, y)\}\] where $D$ is the <b>shadow</b> of $E$ projected onto the $xy$-plane. Then \[\iiint_E h(x, y, z)\,dV = \iint_D\left[\int_{f(x, y)}^{g(x, y)} h(x, y, z)\,dz\right]dA\]</p>
+        <p class="block-txt"><b>Think</b> $dV$ is an infinitesimal change in volume. The inner integral integrates along $z$, then $dA$ sweeps over the shadow $D$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Volume</b><br>
+        <p class="block-txt">The volume of a solid $E$ is \[V(E) = \iiint_E 1\,dV\]</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Setting Up a Triple Integral)</b><br>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space"><b>Picture #1:</b> Always draw the solid first. Identify the top and bottom surfaces for the inner integral.</li>
+            <li class="lec-list-space"><b>Picture #2:</b> Draw the shadow. For the $xy$-projection, set $z = 0$ (or eliminate $z$) and find $D$ as in 15.2.</li>
+        </ol>
+        <!--<p class="block-txt"><b>Key Idea</b> You don't have to squish along $z$. You can squish along $x$ or $y$ instead, integrating $dx\,dA$ or $dy\,dA$ over the shadow in the $yz$- or $xz$-plane. Pick whichever direction makes the bounds and integrand easiest. For example, the paraboloid $y = x^2 + z^2$ opens in the $y$ direction, so squish along $y$: \[\iiint_E \sqrt{x^2 + z^2}\,dV = \iint_{D_{xz}}\left[\int_{x^2 + z^2}^{4}\sqrt{x^2 + z^2}\,dy\right]dA\]</p>-->
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Changing the Order of Integration</b><br>
+        <p class="block-txt">Draw two pictures: the solid of integration and the relevant projection for $dA$.</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">If only the order inside $dA$ changes (e.g. $dz\,dx\,dy \to dz\,dy\,dx$), the inner bounds do not change. Redescribe the shadow as in 15.2.</li>
+            <li class="lec-list-space">If the innermost variable changes, find the new top/bottom surfaces in that direction and the new shadow in the corresponding coordinate plane.</li>
+        </ul>
+    </div>
+
+    <h4 id="15.7">15.7: Triple Integrals in Cylindrical Coordinates</h4><hr>
+
+    <div class="math-def"> cylindrical coordinates
+        <p class="block-txt">Instead of $(x, y, z)$, describe two dimensions with a polar coordinate and the last dimension as the <b>height</b> of the point.</p>
+        <p class="block-txt">$(r, \theta, z) \to (x, y, z)$: \[x = r\cos\theta \qquad y = r\sin\theta \qquad z = z\]</p>
+        <p class="block-txt">$(x, y, z) \to (r, \theta, z)$: \[r^2 = x^2 + y^2 \qquad \tan\theta = \dfrac{y}{x} \qquad z = z\]</p>
+        <p class="block-txt"><b>Careful</b> $\theta = \tan^{-1}(y/x)$ is correct in quadrants I and IV; add $\pi$ in quadrants II and III.</p>
+    </div>
+
+    <div class="math-def"> volume element in cylindrical coordinates
+        <p class="block-txt">When integrating in cylindrical coordinates with $z$ as the height, \[dV = r\,dz\,dr\,d\theta\] If $E = \{(r, \theta, z) : \alpha \leq \theta \leq \beta,\ h_1(\theta) \leq r \leq h_2(\theta),\ u_1(x, y) \leq z \leq u_2(x, y)\}$, then \[\iiint_E f(x, y, z)\,dV = \int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}\int_{u_1(r\cos\theta,\,r\sin\theta)}^{u_2(r\cos\theta,\,r\sin\theta)} f(r\cos\theta, r\sin\theta, z)\,r\,dz\,dr\,d\theta\]</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Key Idea (When to Use Cylindrical Coordinates)</b><br>
+        <p class="block-txt">Cylindrical coordinates are useful whenever there is symmetry around an <b>axis</b>.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Other Axes</b><br>
+        <p class="block-txt">In standard cylindrical coordinates, $z$ is the height and the $xy$-plane is described in polar. We can also describe the $yz$- or $xz$-plane in polar. For symmetry around the $x$-axis, squish along $x$ and use polar in the $yz$-plane: \[y = r\cos\theta \qquad z = r\sin\theta \qquad x = x \qquad dV = r\,dx\,dr\,d\theta\]</p>
+    </div>
+
+    <h4 id="15.8">15.8: Triple Integrals in Spherical Coordinates</h4><hr>
+
+    <div class="math-def"> spherical coordinates
+        <p class="block-txt">A point in $\mathbb{R}^3$ can be described as living on a sphere of radius $\rho$. Spherical coordinates $(\rho, \varphi, \theta)$ use polar coordinates in a horizontal plane and a vertical half-plane:</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li>$\rho$ (rho): the distance from the origin to the point, $\rho \geq 0$.</li>
+            <li>$\varphi$ (phi): the angle between the positive $z$-axis and the direction of the point, $0 \leq \varphi \leq \pi$.</li>
+            <li>$\theta$: the polar angle, same as in cylindrical coordinates.</li>
+        </ul>
+        <p class="block-txt">$(\rho, \varphi, \theta) \to (x, y, z)$: \[z = \rho\cos\varphi \qquad r = \rho\sin\varphi \qquad x = r\cos\theta = \rho\sin\varphi\cos\theta \qquad y = r\sin\theta = \rho\sin\varphi\sin\theta\]</p>
+        <p class="block-txt">$(x, y, z) \to (\rho, \varphi, \theta)$: \[\rho = \sqrt{x^2 + y^2 + z^2} \qquad \varphi = \arccos\dfrac{z}{\rho} \qquad \theta = \arctan\dfrac{y}{x}\]</p>
+        <p class="block-txt"><b>Careful</b> $\theta = \arctan(y/x)$ is correct in quadrants I and IV; add $\pi$ in quadrants II and III.</p>
+    </div>
+
+    <div class="math-def"> volume element in spherical coordinates
+        <p class="block-txt">A small spherical wedge has sides of length $d\rho$, $\rho\,d\varphi$ and $\rho\sin\varphi\,d\theta$, so under the limit \[dV = (d\rho)(\rho\sin\varphi\,d\theta)(\rho\,d\varphi) = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta\]</p>
+        <p class="block-txt">Thus \[\iiint_E f(x, y, z)\,dV = \iiint_E f(\rho\sin\varphi\cos\theta,\ \rho\sin\varphi\sin\theta,\ \rho\cos\varphi)\,\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta\]</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Key Idea (When to Use Spherical Coordinates)</b><br>
+        <p class="block-txt">Spherical coordinates are useful when there is rotational symmetry around a <b>point</b>. They are also useful for integrands involving $x^2 + y^2 + z^2 = \rho^2$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Three Sweeping Motions</b><br>
+        <p class="block-txt">Think of $d\rho\,d\varphi\,d\theta$ as three sweeps. In $\displaystyle\int_0^{2\pi}\int_0^{\pi/4}\int_0^3 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ (an ice cream cone):</p>
+        <ol style="margin-bottom: 0.5rem">
+            <li>$d\rho$ extends a segment from the origin out to $\rho = 3$,</li>
+            <li>$d\varphi$ sweeps that segment down from the $z$-axis to $\varphi = \pi/4$, making a wedge in a vertical half-plane,</li>
+            <li>$d\theta$ rotates the wedge around the $z$-axis from $\theta = 0$ to $\theta = 2\pi$.</li>
+        </ol>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Finding Spherical Bounds)</b><br>
+        <p class="block-txt">Find inequalities for $\rho$, $\varphi$, and $\theta$ one at a time.</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">Plug spherical coordinates into each surface and solve for $\rho$. For example, $x^2 + y^2 + z^2 = z$ becomes $\rho^2 = \rho\cos\varphi$, so $\rho = \cos\varphi$.</li>
+            <li class="lec-list-space">Cones through the origin fix $\varphi$. For example, $z = \sqrt{x^2 + y^2}$ becomes $\rho\cos\varphi = \rho\sin\varphi$, so $\tan\varphi = 1$ and $\varphi = \pi/4$.</li>
+            <li class="lec-list-space">If $\rho$'s sweep changes top/bottom bounds, you will need multiple integrals.</li>
+        </ul>
+    </div>
+
+    <h4 id="15.9">15.9: Change of Variables in Multiple Integrals</h4><hr>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">$u$-Substitution visualized</b><br>
+        <p class="block-txt">Consider $\displaystyle\int f(x)\,dx$. Let $x = g(u)$, so $dx = g'(u)\,du$. Substituting, \[\int \underbrace{f(x)}_{\text{height}}\,\underbrace{dx}_{\text{width}} = \int \underbrace{f(g(u))\,g'(u)}_{\text{new height}}\,\underbrace{du}_{\text{new width}}\]</p>
+        <p class="block-txt">Geometrically, the width and height of a representative rectangle change, keeping the <b>area</b> the same.</p>
+        <p class="block-txt"><b>Example</b> In $\displaystyle\int\cos x\sin^2 x\,dx$ with $u = \sin x$, the height is divided by $\cos x$ and the width is multiplied by $\cos x$, giving $\displaystyle\int u^2\,du$.</p>
+    </div>
+
+    <div class="math-def"> Jacobian
+        <p class="block-txt">If $x = g(u, v)$ and $y = h(u, v)$, the <b>Jacobian</b> of $x$ and $y$ with respect to $u$ and $v$ is \[\dfrac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} \\[1ex] \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v}\end{vmatrix} = \dfrac{\partial x}{\partial u}\dfrac{\partial y}{\partial v} - \dfrac{\partial x}{\partial v}\dfrac{\partial y}{\partial u}\]</p>
+        <p class="block-txt"><b>Think</b> The Jacobian plays the role of the height scaling factor $g'(u)$ in $\displaystyle\int f(g(u))\,g'(u)\,du$. It is the area scale factor from $uv$ to $xy$.</p>
+    </div>
+
+    <div class="math-def"> transformation
+        <p class="block-txt">Think of changing variables as a <b>transformation</b> $T(u, v) = (x, y)$ that sends the $uv$-plane to the $xy$-plane. We assume $T$ is <b>one-to-one</b>: different points $(u, v)$ are sent to different points $(x, y)$.</p>
+        <p class="block-txt">We are usually given $x$ and $y$ as functions of $u$ and $v$ (this is $T$). To find the region $S$ in the $uv$-plane, apply the inverse map $T^{-1}(x, y) = (u, v)$ to the boundary of the region $R$ in the $xy$-plane.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Polar Jacobian</b><br>
+        <p class="block-txt">For $x = r\cos\theta$, $y = r\sin\theta$, \[\dfrac{\partial(x, y)}{\partial(r, \theta)} = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta\end{vmatrix} = r\cos^2\theta + r\sin^2\theta = r\]</p>
+        <p class="block-txt">When applying $T(r, \theta) = (x, y)$, the side $dr$ keeps its length, while the side $d\theta$ becomes an arc of length $r\,d\theta$. This is why $dA = r\,dr\,d\theta$!</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Theorem (Change of Variables for Double Integrals)</b><br>
+        <p class="block-txt">Let $R$ and $S$ be regions in the $xy$- and $uv$-planes related by the transformation $x = g(u, v)$ and $y = h(u, v)$. Then \[\iint_R f(x, y)\,dA = \iint_S f\big(g(u, v), h(u, v)\big)\left|\dfrac{\partial(x, y)}{\partial(u, v)}\right|\,du\,dv\] provided the transformation is one-to-one, $g, h$ have continuous partial derivatives on $S$, and $f$ is continuous on $R$.</p>
+        <p class="block-txt"><b>Careful</b> Use the <b>absolute value</b> of the Jacobian. A negative Jacobian means the orientation was flipped.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Changing Variables)</b><br>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space"><b>Transform the boundary</b> of $R$ into the $uv$-plane to find $S$.</li>
+            <li class="lec-list-space">Compute the <b>Jacobian</b> $\dfrac{\partial(x, y)}{\partial(u, v)}$.</li>
+            <li class="lec-list-space"><b>Integrate</b> over $S$ using the formula above.</li>
+        </ol>
+        <p class="block-txt"><b>Think</b> A good transformation turns the boundary curves into $u = $ constant and $v = $ constant, so $S$ is a rectangle with constant bounds.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Key Idea (Volume is Preserved)</b><br>
+        <p class="block-txt">Geometrically, $\displaystyle\iint_R f(x, y)\,dA$ is the net signed volume between the graph of $f$ and $R$. When changing variables, volume must be preserved, so the height and $dA$ scale correspondingly.</p>
+        <p class="block-txt"><b>Example</b> $\displaystyle\iint_R 1\,dA$ over an annulus has a wide base and short height (1). In $r\theta$-space, it becomes a thin base with a tall height ($r$). Same volume.</p>
+    </div>
+
+    <h2 id="chapter-16">Chapter 16: Vector Calculus</h2><hr>
+
+    <h4 id="16.1">16.1: Vector Fields</h4><hr>
+
+    <div class="math-def"> vector field
+        <p class="block-txt">A <b>vector field</b> on $\mathbb{R}^2$ is a function $\vec{F} : D \to \mathbb{R}^2$ that assigns each point $(x, y) \in D$ a vector \[\vec{F}(x, y) = \vc{P(x, y),\ Q(x, y)} = P\,\iv + Q\,\jv\]</p>
+        <p class="block-txt">On $\mathbb{R}^3$, $\vec{F} : D \to \mathbb{R}^3$ assigns each point $(x, y, z)$ a vector $\vec{F} = P\,\iv + Q\,\jv + R\,\kv$.</p>
+        <p class="block-txt"><b>Think</b> The velocity of a fluid or wind current at each point.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Gradient Fields</b><br>
+        <p class="block-txt">For any $f(x, y)$, the gradient $\nabla f = \vc{f_x, f_y}$ is a vector field. It is <b>perpendicular</b> to the level curves of $f$ and points toward <b>larger</b> values of $f$.</p>
+        <p class="block-txt"><b>Think</b> Following the arrows means always stepping in the steepest uphill direction.</p>
+    </div>
+
+    <div class="math-def"> conservative vector field, potential function
+        <p class="block-txt">A vector field $\vec{F}$ is <b>conservative</b> if there exists a differentiable function $f$ such that $\vec{F} = \nabla f$. The function $f$ is a <b>potential function</b> for $\vec{F}$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Theorem (Conservative Test in $\mathbb{R}^2$)</b><br>
+        <p class="block-txt">Let $P$ and $Q$ have continuous first partial derivatives on an open disk $D$. Then $\vec{F} = P\,\iv + Q\,\jv$ is conservative if and only if \[\dfrac{\partial Q}{\partial x} = \dfrac{\partial P}{\partial y}\]</p>
+        <p class="block-txt"><b>Think</b> A swirling field like $\vc{-y, x}$ is not conservative: following it brings you back to the same height, but $\nabla f$ always points uphill.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Finding a Potential Function)</b><br>
+        <p class="block-txt"><b>Core idea</b> If $\vec{F} = \vc{P, Q} = \nabla f = \vc{f_x, f_y}$, then $P = f_x$ and $Q = f_y$.</p>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">Integrate $P$ with respect to $x$: $f(x, y) = \displaystyle\int P\,dx + g(y)$.</li>
+            <li class="lec-list-space">Differentiate $f$ with respect to $y$ and match against $Q$ to find $g'(y)$.</li>
+            <li class="lec-list-space">Integrate $g'(y)$ to find $g(y)$.</li>
+        </ol>
+        <p class="block-txt">In $\mathbb{R}^3$, the "constant" after integrating $P$ is $g(y, z)$; repeat the matching with $Q$, then $R$.</p>
+    </div>
+
+    <h4 id="16.2">16.2: Line Integrals</h4><hr>
+
+    <div class="math-def"> line integral of a scalar field
+        <p class="block-txt">Let $C$ be a smooth curve parametrized by $\vec{r}(t)$, $a \leq t \leq b$ ($\vec{r}\,'$ continuous and never $\vec{0}$). The <b>line integral</b> of $f$ along $C$ is \[\int_C f(x, y)\,ds = \int_a^b f\big(\vec{r}(t)\big)\,|\vec{r}\,'(t)|\,dt\]</p>
+        <p class="block-txt"><b>Think</b> The signed area of the curtain of height $f$ over $C$. $ds = |\vec{r}\,'(t)|\,dt$ flattens the curtain so that one unit along the flattened axis is one unit of distance along $C$.</p>
+        <p class="block-txt">If $C = C_1 \cup C_2 \cup \cdots \cup C_n$ is piecewise smooth, add the integrals over each piece.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Two Key Ideas</b><br>
+        <ul style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">Line integrals of scalar functions <b>depend on the path</b>.</li>
+            <li class="lec-list-space">$ds = |\vec{r}\,'(t)|\,dt$ assumes $dt > 0$, so $t$ must increase. If your parametrization runs backwards, <b>flip</b> the bounds.</li>
+        </ul>
+    </div>
+
+    <div class="math-def"> line integral of a vector field
+        <p class="block-txt">Let $\vec{F}$ be continuous on a smooth curve $C$ given by $\vec{r}(t)$, $a \leq t \leq b$, traversing $C$ <b>once in the direction of $C$</b>. The <b>line integral</b> of $\vec{F}$ along $C$ is \[\int_C \vec{F}\cdot\vec{T}\,ds = \int_C \vec{F}\cdot d\vec{r} = \int_a^b \vec{F}\big(\vec{r}(t)\big)\cdot\vec{r}\,'(t)\,dt\]</p>
+        <p class="block-txt">In differential form, since $d\vec{r} = \vc{dx, dy, dz}$, \[\int_C \vec{F}\cdot d\vec{r} = \int_C P\,dx + Q\,dy + R\,dz\]</p>
+        <p class="block-txt"><b>Think</b> The work done by $\vec{F}$ on a particle moving along $C$ (constant force: $W = \vec{F}\cdot\vec{D}$). Positive work means the field is helping you.</p>
+        <p class="block-txt"><b>Careful</b> Orientation matters: $\displaystyle\int_{-C}\vec{F}\cdot d\vec{r} = -\int_C \vec{F}\cdot d\vec{r}$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Scalar vs. Vector Line Integrals</b><br>
+    <div class="conic-table-wrap">
+    <table class="conic-table">
+    <thead>
+        <tr>
+        <th scope="col"></th>
+        <th scope="col">\( \int_C f\,ds \)</th>
+        <th scope="col">\( \int_C \vec{F}\cdot d\vec{r} \)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <th scope="row">Computed as</th>
+        <td>\( \int_a^b f(\vec{r}(t))\,|\vec{r}\,'(t)|\,dt \)</td>
+        <td>\( \int_a^b \vec{F}(\vec{r}(t))\cdot\vec{r}\,'(t)\,dt \)</td>
+        </tr>
+        <tr>
+        <th scope="row">Must \(t\) increase?</th>
+        <td>Yes</td>
+        <td>No (\(d\vec{r}\) has a sign)</td>
+        </tr>
+        <tr>
+        <th scope="row">Orientation matters?</th>
+        <td>No</td>
+        <td>Yes</td>
+        </tr>
+        <tr>
+        <th scope="row">Meaning</th>
+        <td>Signed curtain area</td>
+        <td>Work done by \(\vec{F}\)</td>
+        </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+
+    <h4 id="16.3">16.3: The Fundamental Theorem for Line Integrals</h4><hr>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Fundamental Theorem for Line Integrals</b><br>
+        <p class="block-txt">Let $C$ be a piecewise smooth curve in an open region $D$, parametrized by $\vec{r}(t)$, $a \leq t \leq b$. If $\vec{F} = \nabla f$ is conservative in $D$ and $P, Q$ are continuous in $D$, then \[\int_C \vec{F}\cdot d\vec{r} = \int_C \nabla f\cdot d\vec{r} = f\big(\vec{r}(b)\big) - f\big(\vec{r}(a)\big)\]</p>
+        <p class="block-txt"><b>Think</b> Work becomes a difference of heights on $f$: final $-$ initial.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Path Independence</b><br>
+        <p class="block-txt">If $\vec{F}$ is continuous on an open (contains no boundary points), connected region, then $\displaystyle\int_C \vec{F}\cdot d\vec{r}$ is independent of path if and only if $\vec{F}$ is conservative.</p>
+        <p class="block-txt">A curve is <b>closed</b> if $\vec{r}(a) = \vec{r}(b)$. $\displaystyle\int_C \vec{F}\cdot d\vec{r}$ is independent of path in $D$ if and only if $\displaystyle\oint_C \vec{F}\cdot d\vec{r} = 0$ for every closed path $C$ in $D$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Four Ways to Compute $\int_C \vec{F}\cdot d\vec{r}$</b><br>
+        <ol style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">Parametrize $C$ as $\vec{r}(t)$, plug into $\vec{F}$, integrate in $t$. Usually difficult: try last.</li>
+            <li class="lec-list-space">Fundamental theorem: check $\vec{F}$ is conservative, find $f$, compute $f(\text{end}) - f(\text{start})$.</li>
+            <li class="lec-list-space">Path independence: check $\vec{F}$ is conservative, swap $C$ for an easier path with the same endpoints.</li>
+            <li class="lec-list-space">Green's Theorem (16.4), if $C$ is closed.</li>
+        </ol>
+    </div>
+
+    <h4 id="16.4">16.4: Green's Theorem</h4><hr>
+
+    <div class="math-def"> simple curve, positive orientation
+        <p class="block-txt">A curve is <b>simple</b> if it doesn't intersect itself between its endpoints. A simple closed curve $C$ has <b>positive orientation</b> if it is traversed exactly once <b>counterclockwise</b>.</p>
+        <p class="block-txt"><b>Think</b> Walk along $C$: your eyes look along $\vec{T}$, your head points toward $\kv$, and the region is always on your <b>left</b>.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Green's Theorem</b><br>
+        <p class="block-txt">Let $C$ be a positively oriented, piecewise smooth, simple closed curve and $D$ the region it bounds. If $P$ and $Q$ have continuous partial derivatives on an open region containing $D$, then \[\oint_C P\,dx + Q\,dy = \iint_D \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA\]</p>
+        <p class="block-txt"><b>Think</b> $(Q_x - P_y)\,\Delta A$ is the work around a tiny square. Work along shared edges of neighboring squares cancels; only $C$ does not cancel.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Area with Green's Theorem</b><br>
+        <p class="block-txt">Choose $P, Q$ with $Q_x - P_y = 1$. Then \[A = \oint_C x\,dy = -\oint_C y\,dx = \dfrac{1}{2}\oint_C x\,dy - y\,dx\]</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Extending Green's Theorem</b><br>
+        <p class="block-txt">Green's Theorem works on regions that are not simple and on regions with <b>holes</b>: $C$ is every boundary piece, each oriented with $D$ on the left.</p>
+        <p class="block-txt"><b>Technique</b> If $P, Q$ fail to be continuous at a point inside $C$ (e.g. the origin), cut out a small counterclockwise circle $C'$ around it. If $Q_x = P_y$ on the region in between, then \[\oint_C \vec{F}\cdot d\vec{r} = \oint_{C'} \vec{F}\cdot d\vec{r}\]</p>
+    </div>
+
+    <h4 id="16.5">16.5: Curl and Divergence</h4><hr>
+
+    <div class="math-def"> circulation, flux
+        <p class="block-txt">Think of $\vec{F}$ as the velocity of a fluid. The <b>circulation</b> of $\vec{F}$ around a closed curve $C$ (flow <b>along</b> $C$) is \[\oint_C \vec{F}\cdot\vec{T}\,ds = \oint_C \vc{P, Q}\cdot\vc{dx, dy}\] Positive means fluid tends to flow counterclockwise.</p>
+        <p class="block-txt">Let $\vec{n}$ be the outward unit normal to $C$. The <b>flux</b> of $\vec{F}$ across $C$ (flow <b>across</b> $C$) is \[\oint_C \vec{F}\cdot\vec{n}\,ds = \oint_C \vc{P, Q}\cdot\vc{dy, -dx}\] Flux is the net rate fluid leaves $D$. Positive means net flow out of $D$.</p>
+    </div>
+
+    <div class="math-def"> curl, divergence
+        <p class="block-txt">Let $\nabla = \vc{\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}}$. For $\vec{F} = \vc{P, Q, R}$, \[\text{curl}\,\vec{F} = \nabla\times\vec{F} = \begin{vmatrix} \iv & \jv & \kv \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ P & Q & R\end{vmatrix} \qquad \text{div}\,\vec{F} = \nabla\cdot\vec{F} = \dfrac{\partial P}{\partial x} + \dfrac{\partial Q}{\partial y} + \dfrac{\partial R}{\partial z}\]</p>
+        <p class="block-txt">In 2D: $(\text{curl}\,\vec{F})\cdot\kv = Q_x - P_y$ and $\text{div}\,\vec{F} = P_x + Q_y$.</p>
+        <p class="block-txt"><b>Think</b> Curl and divergence are circulation and flux shrunk to a point (divided by area). Curl: does the fluid <b>rotate</b>? Divergence: does it <b>spread out</b> or <b>pile up</b>?</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Visualizing curl</b><br>
+        <p class="block-txt">Drop a small paddlewheel in the fluid. If it rotates, the curl is nonzero; counterclockwise is positive (right hand rule).</p>
+        <p class="block-txt"><b>Careful</b> A vortex is not curl: curl is <b>local</b>. $\vec{F} = \dfrac{-y\,\iv + x\,\jv}{x^2 + y^2}$ swirls, yet has curl $0$ away from the origin.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Green's Theorem (Vector Form)</b><br>
+        <p class="block-txt">\[\underbrace{\oint_C \vec{F}\cdot\vec{T}\,ds}_{\text{circulation around } C} = \iint_D (\text{curl}\,\vec{F})\cdot\kv\,dA \qquad\qquad \underbrace{\oint_C \vec{F}\cdot\vec{n}\,ds}_{\text{flux out of } C} = \iint_D \text{div}\,\vec{F}\,dA\]</p>
+        <p class="block-txt"><b>Think</b> Add up all the curl inside $D$ to get circulation; add up all the tiny sources and sinks inside $D$ to get flux.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Curl-Free Fields</b><br>
+        <p class="block-txt">On a <b>simply connected</b> domain (no holes), $\vec{F}$ is conservative if and only if $\text{curl}\,\vec{F} = \vec{0}$. This checks conservativity in both $\mathbb{R}^2$ and $\mathbb{R}^3$.</p>
+        <p class="block-txt">To create a conservative field, take $\vec{F} = \nabla f$ for any $f$.</p>
+    </div>
+
+    <h4 id="16.6">16.6 + 16.7: Building Towards Stokes' Theorem</h4><hr>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Key Idea (The Main Thread)</b><br>
+        <p class="block-txt">The integral of a derivative depends only on the <b>boundary</b>.</p>
+        <ul style="margin-bottom: 0.5rem">
+            <li class="lec-list-space">Fundamental Theorem of Calculus: $\displaystyle\int_a^b f'(x)\,dx = f(b) - f(a)$</li>
+            <li class="lec-list-space">Fundamental Theorem for Line Integrals: $\displaystyle\int_C \nabla f\cdot d\vec{r} = f(\vec{r}(b)) - f(\vec{r}(a))$</li>
+            <li class="lec-list-space">Green's Theorem: $\displaystyle\iint_D (\text{curl}\,\vec{F})\cdot\kv\,dA = \oint_C \vec{F}\cdot\vec{T}\,ds$ and $\displaystyle\iint_D \text{div}\,\vec{F}\,dA = \oint_C \vec{F}\cdot\vec{n}\,ds$</li>
+            <!--<li class="lec-list-space">Stokes' Theorem: $\displaystyle\iint_S \text{curl}\,\vec{F}\cdot d\vec{S} = \oint_C \vec{F}\cdot d\vec{r}$</li>-->
+        </ul>
+    </div>
+
+    <div class="math-def"> parametric surface
+        <p class="block-txt">A parametric surface depends on two parameters: $\vec{r}(u, v) = \vc{x(u, v),\ y(u, v),\ z(u, v)}$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Common Surfaces</b><br>
+    <div class="conic-table-wrap">
+    <table class="conic-table">
+    <thead>
+        <tr>
+        <th scope="col">Surface</th>
+        <th scope="col">\( \vec{r}(u, v) \)</th>
+        <th scope="col">\( \vec{r}_u\times\vec{r}_v \)</th>
+        <th scope="col">\( dS \)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <th scope="row">Graph \(z = g(x, y)\)</th>
+        <td>\( \vc{x,\ y,\ g(x, y)} \)</td>
+        <td>\( \vc{-g_x,\ -g_y,\ 1} \)</td>
+        <td>\( \sqrt{1 + g_x^2 + g_y^2}\,dA \)</td>
+        </tr>
+        <tr>
+        <th scope="row">Cylinder, radius \(a\)</th>
+        <td>\( \vc{a\cos\theta,\ a\sin\theta,\ z} \)</td>
+        <td>\( \vc{a\cos\theta,\ a\sin\theta,\ 0} \)</td>
+        <td>\( a\,dz\,d\theta \)</td>
+        </tr>
+        <tr>
+        <th scope="row">Sphere, radius \(a\)</th>
+        <td>\( \vc{a\sin\varphi\cos\theta,\ a\sin\varphi\sin\theta,\ a\cos\varphi} \)</td>
+        <td>\( a\sin\varphi\,\vec{r}(\varphi, \theta) \)</td>
+        <td>\( a^2\sin\varphi\,d\varphi\,d\theta \)</td>
+        </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+
+    <div class="math-def"> surface integral of a scalar field
+        <p class="block-txt">\[\iint_S f(x, y, z)\,dS = \iint_D f\big(\vec{r}(u, v)\big)\,|\vec{r}_u\times\vec{r}_v|\,dA\]</p>
+        <p class="block-txt"><b>Think</b> $dS = |\vec{r}_u\,du \times \vec{r}_v\,dv|$ is the area of the parallelogram that $dA$ is mapped to. When $f = 1$, this is the surface area (15.5).</p>
+    </div>
+
+    <div class="math-def"> surface integral of a vector field (flux)
+        <p class="block-txt">An <b>oriented surface</b> uses the unit normal $\vec{n} = \dfrac{\vec{r}_u\times\vec{r}_v}{|\vec{r}_u\times\vec{r}_v|}$: outward for closed surfaces, upward for graphs. Then $d\vec{S} = \vec{n}\,dS = (\vec{r}_u\times\vec{r}_v)\,du\,dv$ and \[\iint_S \vec{F}\cdot d\vec{S} = \iint_S \vec{F}\cdot\vec{n}\,dS = \iint_D \vec{F}\big(\vec{r}(u, v)\big)\cdot(\vec{r}_u\times\vec{r}_v)\,dA\]</p>
+        <p class="block-txt"><b>Think</b> Fluid crossing a patch $dS$ in one unit of time forms a slanted box of volume $\vec{F}\cdot(\vec{r}_u\,du\times\vec{r}_v\,dv)$. Positive flux means net flow in the direction of $\vec{n}$.</p>
+    </div>
+
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Stokes' Theorem and the Divergence Theorem (not tested on final)</b><br>
+        <p class="block-txt"><b>Stokes</b> If $S$ is an oriented surface with boundary curve $C$, then \[\iint_S \text{curl}\,\vec{F}\cdot d\vec{S} = \oint_C \vec{F}\cdot d\vec{r}\]</p>
+        <p class="block-txt"><b>Divergence</b> If $S$ is a <b>closed</b> surface oriented outward, bounding the solid $E$, then \[\iint_S \vec{F}\cdot d\vec{S} = \iiint_E \text{div}\,\vec{F}\,dV\]</p>
+    </div>
     
 </div>
 {% endblock %}
