@@ -1339,11 +1339,11 @@
         <p class="block-txt"><b>Think</b> A swirling field like $\vc{-y, x}$ is not conservative: following it brings you back to the same height, but $\nabla f$ always points uphill.</p>
     </div>
 
-    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Technique (Finding a Potential Function)</b><br>
+    <div class="math-fact-notxt"> <b style="color:var(--factcolor)">Finding a Potential Function</b><br>
         <p class="block-txt"><b>Core idea</b> If $\vec{F} = \vc{P, Q} = \nabla f = \vc{f_x, f_y}$, then $P = f_x$ and $Q = f_y$.</p>
         <ol style="margin-bottom: 0.5rem">
-            <li class="lec-list-space">Integrate $P$ with respect to $x$: $f(x, y) = \displaystyle\int P\,dx + g(y)$.</li>
-            <li class="lec-list-space">Differentiate $f$ with respect to $y$ and match against $Q$ to find $g'(y)$.</li>
+            <li class="lec-list-space">Integrate $P$ with respect to $x$: $f(x, y) = \displaystyle\left(\int P\,dx\right) + g(y)$.</li>
+            <li class="lec-list-space">Use $f(x,y)$ to find $f_y$, set equal to $Q$ to find $g'(y)$.</li>
             <li class="lec-list-space">Integrate $g'(y)$ to find $g(y)$.</li>
         </ol>
         <p class="block-txt">In $\mathbb{R}^3$, the "constant" after integrating $P$ is $g(y, z)$; repeat the matching with $Q$, then $R$.</p>
